@@ -1,29 +1,33 @@
-<!doctype html><meta charset=utf-8><title>HEAT / New Halden</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>로켓을 줬다 | HEAT: 뉴 홀든</title>
 <style>
-body{margin:0;overflow:hidden;background:#081323;color:white;font: bold 16px monospace;letter-spacing:2px;text-shadow:0 2px 6px #000}
+@font-face{font-family:"Korean UI";src:url("/fonts/korean-ui.woff") format("woff");font-weight:500 900;font-display:swap}
+body{margin:0;overflow:hidden;background:#081323;color:white;font: bold 16px "Korean UI", monospace;letter-spacing:2px;text-shadow:0 2px 6px #000}
 header,aside,footer,b,section{position:absolute;pointer-events:none}
-header{left:3%;top:5%;font:italic 900 34px Arial;letter-spacing:-1px}small{font:13px monospace;letter-spacing:4px;color:#91deff}
+header{left:3%;top:5%;font:italic 900 34px Arial;letter-spacing:-1px}small{font:13px "Korean UI", monospace;letter-spacing:4px;color:#91deff}
 aside{right:3%;top:5%;text-align:right;color:#ffb257;font-size:26px}
 footer{bottom:5%;left:3%;border-left:5px solid #65f8e6;background:#071527cf;padding:14px}
-b,section{left:50%;top:50%;transform:translate(-50%,-50%)}b{font:28px Arial}section{font:900 60px Arial;color:#ff7444}
+b,section{left:50%;top:50%;transform:translate(-50%,-50%)}b{font:28px Arial}section{font:900 60px "Korean UI", Arial;color:#ff7444}
 header{display:flex;align-items:center;gap:22px;letter-spacing:1px}header small{border-left:1px solid #6c889a;padding-left:18px}.clean header,.clean aside,.clean footer,.clean b{display:none}#edge{position:fixed;inset:0;pointer-events:none}.clean #edge{display:none}section{z-index:3;letter-spacing:9px;color:#ffb257}
-#health{width:200px;height:9px;background:#071527;margin-top:8px;position:relative}#health i{display:block;height:100%}#health:before{content:'HP';position:absolute;right:105%;top:-4px;color:#91deff;font-size:14px}
-</style><div id="edge"></div><header>HEAT<small>NEW HALDEN &nbsp; / &nbsp; 01:47</small></header><aside><span></span><div id="health"><i></i></div></aside><footer></footer><b>+</b><section></section><input type=file hidden accept=".json"><div id="loading" style="position:fixed;inset:0;display:grid;place-items:center;background:#081323;color:#a6eafa">HEAT &nbsp; / &nbsp; LOADING NEW HALDEN</div><script type=module src="/main.js"></script>
+#health{width:200px;height:9px;background:#071527;margin-top:8px;position:relative}#health i{display:block;height:100%}#health:before{content:'체력';position:absolute;right:105%;top:-5px;white-space:nowrap;color:#91deff;font-size:14px}
+</style><div id="edge"></div><header>HEAT<small>뉴 홀든 &nbsp; / &nbsp; 01:47</small></header><aside><span></span><div id="health"><i></i></div></aside><footer aria-label="체력 및 장전 상태"></footer><b>+</b><section></section><input type=file hidden accept=".json"><div id="loading" style="position:fixed;inset:0;display:grid;place-items:center;background:#081323;color:#a6eafa">HEAT / 뉴 홀든 불러오는 중</div><script type=module src="/main.js"></script>
 <style>
-#showCredits,#credits button{font:700 13px monospace;letter-spacing:2px;color:#a6eafa;background:#071527ea;border:1px solid #477489;padding:11px 16px;cursor:pointer}
+#loadError{position:fixed;top:58%;left:8%;right:8%;text-align:center;color:#ffb257;z-index:5}
+#showCredits,#credits button{font:700 13px "Korean UI", monospace;letter-spacing:2px;color:#a6eafa;background:#071527ea;border:1px solid #477489;padding:11px 16px;cursor:pointer}
 #showCredits{position:fixed;bottom:5%;right:3%;z-index:4;border-left:3px solid #65f8e6}
 #showCredits:hover,#credits button:hover{color:white;border-color:#65f8e6}
 #credits{width:min(770px,84vw);padding:0;background:#071527f7;color:#e3eff7;border:1px solid #38627a;border-top:3px solid #65f8e6;text-shadow:none}
 #credits::backdrop{background:#020811b8}
 #credits div{display:flex;align-items:center;justify-content:space-between;padding:18px 26px}
-#credits h2{margin:0;font:900 italic 25px Arial;letter-spacing:1px}
+#credits h2{margin:0;font:900 25px "Korean UI", Arial;letter-spacing:1px}
 #credits article{max-height:58vh;overflow:auto;scrollbar-color:#529697 #0a1e32;padding:0 26px;outline-offset:-3px}
-#credits p{white-space:pre-wrap;overflow-wrap:anywhere;letter-spacing:0;font:14px/1.6 monospace;padding:17px 0;margin:0;border-top:1px solid #254358}
-#credits div:last-child{color:#ffb257;background:#0d2438;font-size:13px;letter-spacing:1px}
+#credits p{white-space:pre-wrap;overflow-wrap:anywhere;letter-spacing:0;font:14px/1.6 "Korean UI", monospace;padding:17px 0;margin:0;border-top:1px solid #254358}
+#credits div:last-child{color:#ffb257;background:#0d2438;font-size:13px;letter-spacing:.2px}
 </style>
-<button id="showCredits" hidden>CREDITS</button>
+<button id="showCredits" hidden>제작진·출처</button>
 <dialog id="credits" aria-labelledby="creditsTitle">
-<div><h2 id="creditsTitle">HEAT &nbsp; / &nbsp; CREDITS</h2><button aria-label="Close credits">ESC &nbsp; ×</button></div>
-<article tabindex="0" aria-label="Model credits">Loading credits…</article>
-<div>Built with Codex + GPT-6.3 Astra</div>
+<div><h2 id="creditsTitle">HEAT / 제작진·출처</h2><button aria-label="제작진·출처 닫기">ESC &nbsp; ×</button></div>
+<article tabindex="0" aria-label="3D 모델 출처">출처 불러오는 중…</article>
+<div>Codex + GPT-6.3 Astra로 제작</div>
 </dialog>
+<div id="loadError" role="alert" hidden>게임을 시작하지 못했습니다. WebGL을 지원하는 데스크톱 브라우저에서 새로고침해 주세요.</div>
+</html>

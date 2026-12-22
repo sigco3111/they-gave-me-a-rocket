@@ -132,7 +132,7 @@ export async function plumes(scene,cinema){
  window.fxFiles=[]
  await Promise.all(types.map(async (type,i)=>{
   await Promise.all(['','-n'].map(async suffix=>{
-   const url='/flip/'+level+'/'+type+suffix+'.png'
+   const url=import.meta.env.BASE_URL+'flip/'+level+'/'+type+suffix+'.png'
    const tex=await loader.loadAsync(url)
    tex.generateMipmaps=false
    tex.minFilter=tex.magFilter=T.LinearFilter

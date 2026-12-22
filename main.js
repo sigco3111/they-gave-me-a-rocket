@@ -4,12 +4,18 @@ import {clock} from './cinematic/sequence.js'
 import {expose} from './cinematic/shutter.js'
 import {enable} from './destruction/rigid.js'
 const options=new URLSearchParams(location.search)
-if(options.get('physics')!=='legacy')await enable()
 import {start,step} from './sim.js'
 import {view} from './cinematic/view.js'
 const cine=options.has("test")&&options.get("quality")==="cinematic"
-let draw=await view(cine),g=start(),inputs=[],end=0
-draw.prime(g)
+let draw,g,inputs=[],end=0
+try{
+ if(options.get('physics')!=='legacy')await enable()
+ await document.fonts.load('700 18px "Korean UI"','뉴 홀든 경찰')
+ draw=await view(cine);g=start();draw.prime(g)
+}catch(error){
+ document.querySelector('#loadError').hidden=false
+ throw error
+}
 document.querySelector('#loading').remove()
 function load(data){g.rigid?.free();g=start(data);inputs=data.inputs;end=data.end}
 function advance(t){while(g.t<t)step(g)}
@@ -42,13 +48,13 @@ if(options.has('test')){
   d.drawImage(document.querySelector('canvas'),0,0)
   d.fillStyle='white';d.shadowColor='black';d.shadowBlur=15
   if(spec.title){
-   d.textAlign='center';d.font='bold 86px Arial'
+   d.textAlign='center';d.font='bold 86px Korean UI, Arial'
    d.globalAlpha=spec.id==='S10'?Math.min(1,Math.max(0,(frame-255)/54)):Math.max(0,Math.min(1,(182-frame)/32,frame/33))
-   d.fillText('HEAT — New Halden',960,550)
+   d.fillText('HEAT / 뉴 홀든',960,550)
   }
   if(spec.dispatch){
-   d.font='bold 28px monospace';d.textAlign='right'
-   d.fillText('NHPD   /   0'+g.level,1820,86)
+   d.font='bold 28px Korean UI, monospace';d.textAlign='right'
+   d.fillText('뉴 홀든 경찰 / 0'+g.level,1820,86)
    for(let j=0;j<5;j++){d.fillStyle=j<g.level?'#ffc273':'#34424e';d.fillRect(1789-j*39,102,31,6)}
   }
   if(spec.dispatch)filmHealth(g,d)

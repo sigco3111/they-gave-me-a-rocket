@@ -145,8 +145,8 @@ export async function view(cinematic=false){
   r.setRenderTarget(rt);r.render(s,c);r.setRenderTarget(null);r.render(post,flat)
  }
  document.body.classList.toggle('clean',!!mode)
- document.querySelector('aside span').innerHTML='<small>NHPD &nbsp; / &nbsp; 0'+g.level+'</small><br>'+'★'.repeat(g.level)+'☆'.repeat(5-g.level)
- document.querySelector('footer').textContent='HP '+Math.max(0,Math.ceil(g.hp))+'   /   '+(g.ready>g.t?'RELOAD '+((g.ready-g.t)/60).toFixed(1):'RKT   READY')
+ document.querySelector('aside span').innerHTML='<small>뉴 홀든 경찰 &nbsp; / &nbsp; 0'+g.level+'</small><br>'+'★'.repeat(g.level)+'☆'.repeat(5-g.level)
+ document.querySelector('footer').textContent='체력 '+Math.max(0,Math.ceil(g.hp))+'   /   '+(g.ready>g.t?'재장전 '+((g.ready-g.t)/60).toFixed(1):'발사 준비')
  hud(g)
  return r
  }

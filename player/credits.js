@@ -22,15 +22,15 @@ export function credits(canvas,release){
   list.focus()
   if(loaded)return
   try{
-   const res=await fetch('./CREDITS.md')
+   const res=await fetch(import.meta.env.BASE_URL+'CREDITS.ko.md')
    if(!res.ok)throw Error()
-   const lines=(await res.text()).split(/\r?\n/).filter(s=>s.startsWith('This work is based on '))
+   const lines=(await res.text()).split(/\r?\n/).filter(s=>s.startsWith('원본 모델: '))
    if(!lines.length)throw Error()
    list.replaceChildren(...lines.map(line=>{
     const p=document.createElement('p');p.textContent=line;return p
    }))
    loaded=true
-  }catch{list.textContent='Credits unavailable. Close and reopen to retry.'}
+  }catch{list.textContent='출처를 불러오지 못했습니다. 닫았다가 다시 열어 주세요.'}
  }
  sync()
  return {get open(){return dialog.open},get paused(){return dialog.open||button.hasAttribute("data-paused")}}

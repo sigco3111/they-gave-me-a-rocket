@@ -6,7 +6,7 @@ export async function loadCast(){
  window.modelAudit={}
  await Promise.all(['sedan','armor','heli','man','woman','officer','arms','launcher','scar11','rpg11'].map(async name=>{
   try{
-   let file=await loader.loadAsync('/models/'+name+(name.endsWith('11')?'/scene.gltf':'.glb'))
+   let file=await loader.loadAsync(import.meta.env.BASE_URL+'models/'+name+(name.endsWith('11')?'/scene.gltf':'.glb'))
    let tris=0
    file.scene.updateMatrixWorld(true)
    file.scene.traverse(o=>{

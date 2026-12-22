@@ -1,56 +1,61 @@
-# They Gave Me a Rocket
+# 로켓을 줬다 (They Gave Me a Rocket)
 
-A first-person destruction game in a rainy neon city. It runs in the browser.
+비가 내리는 네온 도시 **뉴 홀든**을 무대로 한 1인칭 물리 샌드박스입니다. [calmaetvince-tech 원작](https://github.com/calmaetvince-tech/they-gave-me-a-rocket)의 비공식 한국어판으로, 원작의 게임 규칙과 3D 에셋을 유지하고 화면 안내와 게임 상태를 한국어로 바꿨습니다. [원본 영문 README](README.en.md)와 [원작 itch.io판](https://stickmanstartup.itch.io/they-gave-me-a-rocket)도 볼 수 있습니다.
 
-**Made during OpenAI's 72-hour GPT-6.3 Astra challenge, on a regular ChatGPT subscription.** It took about 50 hours from the first idea to the submission, including the time I waited for my usage limit to reset.
+![비 내리는 뉴 홀든과 한국어 체력·장전 HUD의 실제 PC 실행 화면](images/ko/hud-ko.jpg)
 
-**[Play it on itch.io](https://stickmanstartup.itch.io/they-gave-me-a-rocket)** · [Watch the 30-second trailer](https://www.youtube.com/watch?v=T4fu7Lsm0eE) · [See it in the gallery](https://gpt-6-3-astra-worlds.openai.chatgpt.site/projects/world-d4585be8136533e894153585c5126cc1951884f2)
+<details>
+<summary>게임 안에서 열어 본 3D 모델 출처</summary>
 
-<img src="images/gallery-first.png" width="100%" alt="The gallery sorted by most liked: They Gave Me a Rocket is first with 44 likes">
+![원본 모델, 제작자와 라이선스를 표시하는 한국어 출처 창](images/ko/credits-ko.jpg)
 
-<img src="images/gameplay.gif" width="100%" alt="Gameplay: a rocket hits police cars, the helicopter comes down, and a whole tower collapses">
+</details>
 
-You have one rocket launcher. Hit a car and the police come. They go from one star to five: patrol cars, roadblocks, a helicopter you can shoot down, and an armoured vehicle. Buildings break, and one tower comes down completely. There is no blood and nobody dies.
+## 시작하기
 
-It is the most liked of the 980 worlds in the GPT-6.3 Astra Worlds gallery, with 44 likes (checked on 22 December 2026, after voting closed). The picture shows 852 because more worlds were added after that.
+키보드와 마우스, WebGL을 지원하는 데스크톱 브라우저가 필요합니다. 첫 접속에는 3D 모델과 텍스처를 불러오므로 시간이 걸릴 수 있습니다. 화면을 클릭해 마우스를 게임에 연결한 뒤 조작하세요. `Esc`를 누르면 마우스가 풀립니다.
 
-## How to play
+| 입력 | 기능 |
+| --- | --- |
+| 마우스 / 왼쪽 클릭 | 시점 이동 / 발사 |
+| `W` `A` `S` `D` / `Shift` | 이동 / 달리기 |
+| `Space` | 점프 |
+| `Esc` / `R` | 마우스 잠금 해제 / 새로 시작 |
+| `K` / `L` / `P` | 입력 기록을 JSON으로 저장 / 기록 파일 열기 / 현재 기록 재생 |
 
-You need a computer with a mouse and keyboard. The first load takes about a minute (84 MB).
+## 구현된 시스템 상세
 
-| Key | What it does |
-|---|---|
-| Mouse, left click | Aim, fire |
-| W A S D, Shift | Move, run |
-| Space | Jump |
-| R | Start again |
-| Esc | Free the mouse |
+- **뉴 홀든의 반응.** 차량과 건물의 충돌·파손이 도시의 상황을 바꿉니다. 원작에서 특정 타워는 일부 파편만 떨어지는 대신 건물 전체가 붕괴할 수 있습니다. 고정된 배경만 보여 주는 방식이 아니라 움직이는 오브젝트와 파편을 장면에 다시 반영합니다.
+- **수배와 체력.** 상단 별 표시는 0~5단계 수배 상태를 나타냅니다. 순찰차, 검문, 헬리콥터, 장갑 차량은 수배 단계에 따라 등장하는 원작의 요소입니다. 피해를 받으면 화면 가장자리와 체력 막대가 반응하고, 체력이 떨어지면 `체포됨`을 표시합니다. 왼쪽 아래에서 `발사 준비`와 `재장전` 상태를 확인할 수 있습니다.
+- **입력 리플레이.** 저장 파일은 영상이 아니라 시드와 시뮬레이션 틱에 맞춘 입력 목록입니다. 재생할 때 같은 조건으로 게임을 초기화한 뒤 입력을 다시 적용합니다. 한국어판에서도 키와 리플레이 형식은 바뀌지 않았습니다.
+- **화면과 출처.** 시작 대기, 체력·수배·장전 HUD, 체포 메시지, 출처 패널을 현지화했습니다. 거리 간판·로고·모델의 원래 표식과 3D 모델 이름은 원작 디자인과 출처 확인을 위해 보존했습니다. 원작 게임에는 음향이 없으며 원작 홍보 영상의 음악은 이 배포에 포함하지 않았습니다.
 
-## How it was made
+## 기술 상세
 
-The challenge ran for 72 hours, from Friday to Monday. The game went through 16 versions. I didn't work the whole time: when I reached my usage limit, I had to stop and wait.
+| 구성 | 구현 |
+| --- | --- |
+| 클라이언트 | ES 모듈과 Vite. 백엔드나 계정 없이 브라우저에서 실행됩니다. |
+| 렌더링 | Three.js의 3D 장면을 별도 렌더 타깃에 그린 뒤 비, 광원, 색감 효과를 합성합니다. 모델은 glTF/GLB, 환경 조명은 HDR 맵을 사용합니다. |
+| 물리 | Rapier 3D deterministic compat 0.21.0. 메인 루프에서 고정 1/60초 틱으로 시뮬레이션합니다. |
+| 주소 처리 | Vite 상대 경로와 `BASE_URL`을 사용해 Pages의 저장소 하위 주소에서 모델·텍스처·폰트·출처를 읽습니다. |
+| 주요 디렉터리 | `player/`는 체력·출처, `wanted/`와 `police/`는 수배·차량, `city/`와 `destruction/`은 환경·파괴, `cinematic/`은 렌더링과 효과입니다. |
 
-I came up with the idea, directed it, chose the 3D models and checked every version. **I didn't write the code. Codex with GPT-6.3 Astra wrote it.** Claude helped me write the instructions and check each version, and it edited the trailer.
+### 로컬 실행
 
-![A police car at night, seen over the launcher](images/2-frenzy.jpg)
-
-**The idea behind it:** you should understand it in one second. My first two ideas were a lighthouse and a farm. The farm worked, but it didn't stand out, so I dropped it.
-
-**Replays:** the game saves what the player presses, not a video. The physics gives the same result every time, so the same presses play back the same scene. That is how the shots in the trailer were made. Press K to save a run, L to open one and P to play it again.
-
-Built with Three.js, Rapier (physics at 60 steps a second) and Vite. The game is about 4,600 lines of JavaScript.
-
-## Run it on your computer
-
-```
-npm install
+```sh
+npm ci
 npm run dev
 ```
 
-## Credits
+Node.js 22에서 확인했습니다. 배포 빌드는 `npm run build`이며 출력은 `dist/`입니다.
 
-The ten 3D models come from Sketchfab under CC BY 4.0. Their authors are Ddiaz Design, DJMaesen, Roam_Man, Renderpeople, Alihan, Ded Makar, Jungle Jim, olofunot, Jainesh Pathak and m7md_3bdh. [CREDITS.md](CREDITS.md) has every link and what was changed.
+### 검증 범위
 
-Textures and sky are from Poly Haven (CC0). The sound and music in the trailer were made with ElevenLabs. The game itself has no sound.
+데스크톱 Chrome에서 저장소 하위 경로로 빌드를 제공해 화면과 에셋 로드, 마우스 잠금, 발사·재장전 HUD, 10개 모델의 출처 창을 확인했습니다. 장시간 수배·붕괴 플레이, 리플레이 호환성 전체, 모바일은 이번 확인 범위에 포함하지 않았습니다.
 
-This is an independent project. OpenAI does not endorse it.
+## 원작과 권리 표기
+
+- 원작과 제작 표기: [calmaetvince-tech](https://github.com/calmaetvince-tech/they-gave-me-a-rocket), Codex + GPT-6.3 Astra. 이 저장소는 원작자와 별개로 운영되는 비공식 번역 포크입니다.
+- 원작 게임 소스에 별도 라이선스가 표시되어 있지 않습니다. 이 포크는 원작 소스의 재배포 권한을 새로 부여하지 않습니다. 원작자가 내림을 요청하면 공개를 중단합니다.
+- Sketchfab 3D 모델은 CC BY 4.0이며 제작자와 모델 링크, 수정 내역은 [CREDITS.md](CREDITS.md)에 있습니다. Poly Haven 텍스처와 환경 맵은 CC0이며 [Materials.md](Materials.md)에 출처가 있습니다.
+- [Three.js MIT](licenses/Three.txt), [Rapier Apache-2.0](licenses/Rapier.txt), [한국어 글꼴 SIL OFL 1.1](public/fonts/OFL.txt).

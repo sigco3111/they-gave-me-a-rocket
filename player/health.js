@@ -17,14 +17,14 @@ export function hud(g){
  const edge=document.querySelector('#edge')
  edge.style.boxShadow='inset 0 0 100px rgba(255,42,29,'+flash(g)+')'
  edge.style.background='rgba(3,10,19,'+fade(g)+')'
- document.querySelector('section').textContent=g.hp?'':'CAUGHT'
+ document.querySelector('section').textContent=g.hp?'':'체포됨'
 }
 export function filmHealth(g,d){
  d.save()
  d.shadowBlur=0
  d.fillStyle='#071527';d.fillRect(1620,129,200,9)
  d.fillStyle=g.hp<25?'#ff785e':'#65f8e6';d.fillRect(1620,129,2*g.hp,9)
- d.font='bold 17px monospace';d.fillText('HP',1608,140)
+ d.font='bold 17px Korean UI, monospace';d.fillText('체력',1594,140)
  if(flash(g)){
  const v=d.createRadialGradient(960,540,385,960,540,1090)
  v.addColorStop(0,'transparent');v.addColorStop(1,'rgba(255,42,29,'+flash(g)+')')
@@ -32,7 +32,7 @@ export function filmHealth(g,d){
  }
  if(!g.hp){
  d.fillStyle='rgba(3,10,19,'+fade(g)+')';d.fillRect(0,0,1920,1080)
- d.textAlign='center';d.font='900 60px Arial';d.fillStyle='#ffb257';d.fillText('CAUGHT',960,550)
+ d.textAlign='center';d.font='900 60px Korean UI, Arial';d.fillStyle='#ffb257';d.fillText('체포됨',960,550)
  }
  d.restore()
 }

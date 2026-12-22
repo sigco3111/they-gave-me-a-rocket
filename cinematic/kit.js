@@ -8,14 +8,14 @@ export async function assets(){
  let loader=new T.TextureLoader()
  await Promise.all(['aerial_asphalt_01','concrete_wall_004','pavement_02','red_brick_03','rusty_metal_02'].map(async(name,i)=>{
  let [map,normalMap,roughnessMap]=await Promise.all(['diff','nor_gl','rough'].map(async suffix=>{
- let t=await loader.loadAsync('/maps/'+name+'_'+suffix+'_'+(i?'1':'2')+'k.jpg')
+ let t=await loader.loadAsync(import.meta.env.BASE_URL+'maps/'+name+'_'+suffix+'_'+(i?'1':'2')+'k.jpg')
  t.wrapS=t.wrapT=T.RepeatWrapping
  if(suffix==='diff')t.colorSpace=T.SRGBColorSpace
  return t
  }))
  maps[['road','cement','slabs','brick','metal'][i]]={map,normalMap,roughnessMap}
  }))
- maps.sky=await new RGBELoader().loadAsync('/maps/shanghai_bund_2k.hdr')
+ maps.sky=await new RGBELoader().loadAsync(import.meta.env.BASE_URL+'maps/shanghai_bund_2k.hdr')
  maps.sky.mapping=T.EquirectangularReflectionMapping
 }
 const colors=new Map()
